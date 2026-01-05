@@ -2,17 +2,20 @@
 
 import dynamic from 'next/dynamic';
 import { useMemo } from 'react';
-
-// Dynamically import the map to avoid SSR issues with Leaflet
-const DynamicMap = dynamic(() => import('@/components/map/campus-map-internal'), {
-  ssr: false,
-  loading: () => <div className="h-[60vh] w-full animate-pulse rounded-md bg-muted"></div>
-});
+import { Skeleton } from '@/components/ui/skeleton';
 
 export function CampusMap() {
+  const Map = useMemo(() => dynamic(
+    () => import('@/components/map/campus-map-internal'),
+    { 
+      loading: () => <Skeleton className="h-[60vh] w-full rounded-md" />,
+      ssr: false
+    }
+  ), []);
+
   return (
     <div className="h-[60vh] w-full overflow-hidden rounded-md">
-      <DynamicMap />
+      <Map />
     </div>
   );
 }
