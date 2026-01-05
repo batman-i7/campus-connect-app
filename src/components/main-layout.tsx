@@ -24,9 +24,9 @@ import {
   DoorOpen,
   Shield,
   LogOut,
-  College,
+  School,
   Loader,
-  UserSwitch,
+  UserCog,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -72,7 +72,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <College className="h-8 w-8 text-sidebar-primary" />
+            <School className="h-8 w-8 text-sidebar-primary" />
             <span className="text-xl font-bold font-headline text-sidebar-primary">
               CampusConnect
             </span>
@@ -122,7 +122,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
                <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup value={user.role} onValueChange={(value) => setUserRole(value as 'student' | 'admin')}>
-                  <DropdownMenuLabel className="flex items-center gap-2"><UserSwitch/> Switch Role</DropdownMenuLabel>
+                  <DropdownMenuLabel className="flex items-center gap-2"><UserCog/> Switch Role</DropdownMenuLabel>
                   <DropdownMenuRadioItem value="student">Student</DropdownMenuRadioItem>
                   <DropdownMenuRadioItem value="admin">Admin</DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>

@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { College } from 'lucide-react';
+import { School } from 'lucide-react';
 import { Skeleton } from './ui/skeleton';
 
 export function LoginForm() {
@@ -55,7 +55,7 @@ export function LoginForm() {
       <Tabs defaultValue="student" className="w-full max-w-sm">
         <Card>
             <CardHeader className="text-center">
-                <College className="mx-auto h-12 w-12 text-primary" />
+                <School className="mx-auto h-12 w-12 text-primary" />
                 <CardTitle className="font-headline text-2xl mt-4">CampusConnect</CardTitle>
                 <CardDescription>Sign in to your account</CardDescription>
                 <TabsList className="grid w-full grid-cols-2 mt-4">
