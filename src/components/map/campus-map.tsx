@@ -1,18 +1,17 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useMemo } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export function CampusMap() {
-  const Map = useMemo(() => dynamic(
-    () => import('@/components/map/campus-map-internal'),
-    { 
-      loading: () => <Skeleton className="h-[60vh] w-full rounded-md" />,
-      ssr: false
-    }
-  ), []);
+const Map = dynamic(
+  () => import('@/components/map/campus-map-internal'),
+  { 
+    loading: () => <Skeleton className="h-[60vh] w-full rounded-md" />,
+    ssr: false
+  }
+);
 
+export function CampusMap() {
   return (
     <div className="h-[60vh] w-full overflow-hidden rounded-md">
       <Map />
