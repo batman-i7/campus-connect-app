@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "campus-map",
-      "description": "A bird's eye view of a modern university campus.",
+      "description": "An aerial satellite view of the Sri Krishna Arts and Science College campus.",
       "imageUrl": "https://images.unsplash.com/photo-1571541798695-4d8338397c01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYW1wdXMlMjBhZXJpYWx8ZW58MHx8fHwxNzY3NjIyMjczfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "campus aerial"
+      "imageHint": "college campus"
     }
   ]
 }
