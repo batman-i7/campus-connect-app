@@ -1,0 +1,121 @@
+diff --git a/node_modules/react-leaflet/package.json b/node_modules/react-leaflet/package.json
+index 5126804..87113c2 100644
+--- a/node_modules/react-leaflet/package.json
++++ b/node_modules/react-leaflet/package.json
+@@ -29,7 +29,7 @@
+   "peerDependencies": {
+     "leaflet": "^1.7.1",
+     "react": "^18.0.0",
+-    "react-dom": "^18.0.0"
++    "react-dom": "^18.0.0 || ^19.0.0"
+   },
+   "peerDependenciesMeta": {
+     "leaflet": {
+diff --git a/node_modules/react-leaflet/src/MapContainer.tsx b/node_modules/react-leaflet/src/MapContainer.tsx
+index 4752c0f..b9b7888 100644
+--- a/node_modules/react-leaflet/src/MapContainer.tsx
++++ b/node_modules/react-leaflet/src/MapContainer.tsx
+@@ -2,7 +2,7 @@
+ import { LeafletProvider } from './context'
+ 
+ import type { Map } from 'leaflet'
+-import type { ReactNode } from 'react'
++import type { ReactNode, Ref } from 'react'
+ import type { MapOptions } from './path'
+ 
+ export interface MapContainerProps extends MapOptions {
+@@ -11,7 +11,7 @@
+   className?: string
+   id?: string
+   placeholder?: ReactNode
+-  style?: object
++  style?: React.CSSProperties
+   whenReady?: () => void
+ }
+ 
+@@ -34,7 +34,7 @@
+       _content,
+     )
+   }, [_content])
+-  const containerRef = useRef<HTMLDivElement | null>(null)
++  const containerRef = useRef<HTMLDivElement>(null)
+   const [map, setMap] = useState<Map | null>(null)
+ 
+   useEffect(() => {
+@@ -47,7 +47,7 @@
+       return
+     }
+ 
+-    const map = new LeafletMap(containerRef.current, props)
++    const map = new LeafletMap(containerRef.current!, props)
+ 
+     if (forwardedRef) {
+       if (typeof forwardedRef === 'function') {
+@@ -82,7 +82,7 @@
+   )
+ }
+ 
+-export const MapContainer = forwardRef(_MapContainer)
++export const MapContainer = forwardRef(_MapContainer) as <T extends Map = Map>(props: MapContainerProps & {ref?: Ref<T | undefined>}) => JSX.Element;
+ 
+ function LeafletMap(el: HTMLElement, options: MapOptions): Map {
+   // @ts-ignore
+diff --git a/node_modules/react-leaflet/src/context.ts b/node_modules/react-leaflet/src/context.ts
+index e5698b6..4a6c6c2 100644
+--- a/node_modules/react-leaflet/src/context.ts
++++ b/node_modules/react-leaflet/src/context.ts
+@@ -1,5 +1,5 @@
+ import { LeafletContext } from '@react-leaflet/core'
+-import { createContext, useContext } from 'react'
++import { createContext, useContext, version } from 'react'
+ 
+ import type { Map } from 'leaflet'
+ 
+@@ -8,6 +8,8 @@
+   map: Map | null
+ }
+ 
+-export const LeafletContext = createContext<LeafletContextInterface | null>(
+-  null,
+-)
++export const LeafletContext =
++  LeafletContext ?? createContext<LeafletContextInterface | null>(null)
++
++if (LeafletContext === undefined && version.startsWith('19')) {
++  console.error('react-leaflet: It looks like you\'re using React 19. Until there is official support, you will need to use a patch to make react-leaflet work. See https://github.com/PaulLeCam/react-leaflet/issues/1099 for details.')
++}
+ 
+ export const LeafletProvider = LeafletContext.Provider
+ export const LeafletConsumer = LeafletContext.Consumer
+diff --git a/node_modules/react-leaflet/src/hooks.ts b/node_modules/react-leaflet/src/hooks.ts
+index 7350731..310034a 100644
+--- a/node_modules/react-leaflet/src/hooks.ts
++++ b/node_modules/react-leaflet/src/hooks.ts
+@@ -1,13 +1,11 @@
+-import {
+-  useMap,
+-  useMapEvent,
+-  useMapEvents,
+-} from '@react-leaflet/core'
+-import { useAttribution } from './attribution'
+-import { useLayer } from './layer'
+-import { usePath } from './path'
++import { useMap, useMapEvent, useMapEvents } from '@react-leaflet/core'
+ 
+-export {
+-  useAttribution,
+-  useLayer,
+-  useMap,
+-  useMapEvent,
+-  useMapEvents,
+-  usePath,
++import { useAttribution } from './attribution'
++import { useLayer } from './layer'
++import { usePath } from './path'
++
++export { useAttribution }
++export { useLayer }
++export { useMap }
++export { useMapEvent }
++export { useMapEvents }
++export { usePath }
