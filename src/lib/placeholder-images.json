@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "campus-map",
-      "description": "An aerial view of a modern building, representing the campus map.",
-      "imageUrl": "https://images.unsplash.com/photo-1518210365745-39c4a5209355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZXJpYWwlMjB2aWV3JTIwbW9kZXJuJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzE3ODE2NDU5fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "aerial view"
+      "description": "A satellite map view of a college campus with buildings and roads.",
+      "imageUrl": "https://images.unsplash.com/photo-1606056135895-827557e51c91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZXJpYWwlMjBtYXAlMjBvZiUyMGNvbGxlZ2UlMjBjYW1wdXN8ZW58MHx8fHwxNzE3ODIzNTA5fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "college map"
     }
   ]
 }
