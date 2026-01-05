@@ -1,7 +1,16 @@
+'use client';
+
 import { MainLayout } from '@/components/main-layout';
 import { PageHeader } from '@/components/page-header';
 import { Card, CardContent } from '@/components/ui/card';
-import { CampusMap } from '@/components/map/campus-map';
+import dynamic from 'next/dynamic';
+import { useMemo } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const CampusMap = dynamic(() => import('@/components/map/campus-map'), {
+  loading: () => <Skeleton className="h-[60vh] w-full rounded-md" />,
+  ssr: false,
+});
 
 export default function MapPage() {
   return (
@@ -13,7 +22,9 @@ export default function MapPage() {
         />
         <Card>
           <CardContent className="p-2">
-            <CampusMap />
+             <div className="h-[60vh] w-full overflow-hidden rounded-md">
+                <CampusMap />
+            </div>
           </CardContent>
         </Card>
       </div>
